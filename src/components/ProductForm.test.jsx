@@ -50,3 +50,11 @@ it('rejects empty category', async () => {
   expect(screen.getByRole('alert')).toHaveTextContent('Category is required')
   expect(onAdd).not.toHaveBeenCalled()
 })
+
+it('rejects the reserved category name All', async () => {
+  const onAdd = vi.fn()
+  render(<ProductForm onAdd={onAdd} />)
+  await fill({ name: 'Book', price: '20', category: ' all ' })
+  expect(screen.getByRole('alert')).toHaveTextContent('"All" is reserved, please choose another category')
+  expect(onAdd).not.toHaveBeenCalled()
+})

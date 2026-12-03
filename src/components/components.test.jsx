@@ -52,3 +52,8 @@ it('ProductItem formats price', () => {
   expect(screen.getByText('$1,500')).toBeInTheDocument()
   expect(screen.getByText('Electronics')).toBeInTheDocument()
 })
+
+it('ProductItem shows cents instead of rounding', () => {
+  render(<ProductItem product={{ ...laptop, price: 19.99 }} isAdmin={false} onDelete={() => {}} />)
+  expect(screen.getByText('$19.99')).toBeInTheDocument()
+})

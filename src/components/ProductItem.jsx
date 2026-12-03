@@ -1,5 +1,5 @@
 const formatPrice = (price) =>
-  price.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+  price.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 })
 
 function ProductItem({ product, isAdmin, onDelete }) {
   return (

@@ -18,16 +18,13 @@ function App() {
 
   const isAdmin = role === 'admin'
   const categories = getCategories(products)
-  const visibleProducts = filterProducts(products, search, category)
+  // If the selected category no longer exists (its last product was deleted), fall back to "All".
+  const activeCategory = categories.includes(category) ? category : ALL
+  const visibleProducts = filterProducts(products, search, activeCategory)
 
   useEffect(() => {
     document.title = PAGE_TITLE
   }, [])
-
-  // If the selected category no longer exists (its last product was deleted), fall back to "All".
-  useEffect(() => {
-    if (category !== ALL && !categories.includes(category)) setCategory(ALL)
-  }, [category, categories])
 
   return (
     <div className="app">
@@ -35,7 +32,7 @@ function App() {
 
       <section className="toolbar">
         <SearchBar value={search} onChange={setSearch} />
-        <CategoryFilter categories={categories} value={category} onChange={setCategory} />
+        <CategoryFilter categories={categories} value={activeCategory} onChange={setCategory} />
       </section>
 
       {isAdmin && <ProductForm onAdd={addProduct} />}

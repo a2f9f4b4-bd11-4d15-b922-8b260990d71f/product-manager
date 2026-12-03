@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ALL } from '../utils/filterProducts'
 
 const EMPTY = { name: '', price: '', category: '' }
 
@@ -6,6 +7,8 @@ function validate({ name, price, category }) {
   if (!name.trim()) return 'Name is required'
   if (!(Number(price) > 0)) return 'Price must be greater than 0'
   if (!category.trim()) return 'Category is required'
+  if (category.trim().toLowerCase() === ALL.toLowerCase())
+    return `"${ALL}" is reserved, please choose another category`
   return ''
 }
 
