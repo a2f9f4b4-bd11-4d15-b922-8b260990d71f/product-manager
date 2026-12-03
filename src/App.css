@@ -75,9 +75,13 @@
 }
 .form-fields {
   display: grid;
-  grid-template-columns: 2fr 1fr 1.5fr auto;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.5fr) auto;
   gap: 12px;
   align-items: end;
+}
+.form-fields input {
+  width: 100%;
+  min-width: 0;
 }
 .form-fields label {
   display: flex;
@@ -93,6 +97,7 @@
   background: var(--primary);
   color: #fff;
   cursor: pointer;
+  white-space: nowrap;
 }
 .form-error {
   margin: 10px 0 0;
